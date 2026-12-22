@@ -92,3 +92,20 @@ test('turn notes contain nothing the role cannot see', () => {
   assert.doesNotMatch(notes.stores, /Lapland|Frost/);
   for (const r of s.roles) assert.doesNotMatch(rolePrompt(s, r), /bench_break|spare_gear|storm|crisis/i);
 });
+
+test('a role that can repair is told how long it takes', () => {
+  // Traces showed bakers repairing the oven and baking in it in the same hour.
+  const w = createWorld(loadScenario('corner-bakery'));
+  beginTick(w);
+  assert.match(turnNotes(view(w, 'baker')), /oven: Oven, .*a repair uses 1 element and takes 1 hour, and nothing can be made there until it is done/);
+  assert.doesNotMatch(turnNotes(view(w, 'driver')), /repair/);
+});
+
+test('a player is given its own instructions and nobody else gets them', async () => {
+  const prompts = {};
+  const { manager, agents } = build((r, a) => { prompts[r.sessionKey.split('-').at(-1)] = [a.promptFor(r.sessionKey), r.extraSystemPrompt]; });
+  await manager.start({ team: 'openclaw' }).finished;
+  for (const [own, sent] of Object.values(prompts)) assert.equal(own, sent);
+  assert.match(prompts.director[0], /You are the Director/);
+  assert.equal(agents.promptFor('agent:main:main'), undefined);
+});

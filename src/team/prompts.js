@@ -24,7 +24,7 @@ export function turnNotes(v) {
     ...list('Facts you know', v.facts.map(f => `${f.id}: ${f.text} (${f.via === 'saw it' ? 'you saw it' : `from ${f.via}`}, ${unit} ${f.learnedAt})`)),
     ...list('Orders', v.orders.map(o => `${o.id}: ${o.name} wants ${o.qty} x ${o.item}, due ${unit} ${o.due}, weight ${o.weight}, shipped ${o.shipped}`)),
     ...list('Stock you can see', Object.entries(v.stock).map(([id, s]) => `${id}: ${s.qty} ${s.name}`)),
-    ...list('Stations', Object.entries(v.stations).map(([id, s]) => `${id}: ${s.name}, ${s.up ? 'running' : s.backAt ? `under repair until ${unit} ${s.backAt}` : 'DOWN'}, ${s.perTurn} batches per turn in total${s.part ? `, a repair uses 1 ${s.part}` : ''}`)),
+    ...list('Stations', Object.entries(v.stations).map(([id, s]) => `${id}: ${s.name}, ${s.up ? 'running' : s.backAt ? `under repair until ${unit} ${s.backAt}` : 'DOWN'}, ${s.perTurn} batches per turn in total, a repair ${s.part ? `uses 1 ${s.part} and ` : ''}takes ${s.repairTakes} ${unit}${s.repairTakes === 1 ? '' : 's'}, and nothing can be made there until it is done`)),
     ...(v.recipes ? list('Recipes', Object.entries(v.recipes).map(([id, r]) => `${id} at ${r.station}: ${Object.entries(r.inputs).map(([i, n]) => `${n} ${i}`).join(' + ')} makes ${r.output.qty} ${r.output.item}, ready next turn`)) : []),
     ...list('Suppliers', Object.entries(v.suppliers).map(([id, s]) => `${id}: ${s.name}, ${Object.entries(s.items).map(([i, x]) => `${i} at ${x.price} each, about ${x.lead} turns`).join('; ')}`)),
     ...(v.incoming ? list('Deliveries on the way', v.incoming.map(d => `${d.qty} ${d.item}, expected ${unit} ${d.at}`)) : []),
@@ -37,7 +37,7 @@ export function directorPrompt() {
     'You are the Director of a crisis rehearsal. The run is over. Explain to the team what decided the result, so that they can prepare better.',
     'Work only from the event record you are given. Every finding must cite the ids of the events that show it, for example ["E12","E15"]. Findings with missing or unknown ids are rejected.',
     'Look for causes, not blame: who knew something and when it reached the person who needed it, what blocked the work, and which decision helped. Write 3 to 5 findings of one or two plain sentences each.',
-    'Then choose the one change from the list that is most worth testing next, and say why. Send everything with one snowglobe_report call. If some findings are rejected, fix them and call it once more.',
+    'Then choose the one change from the list that is most worth testing next, and say why. Send everything with one snowglobe_report call. If some findings are rejected, fix them and call it once more. Only the report is read, so when it is accepted, answer with the single word Done.',
   ].join('\n\n');
 }
 

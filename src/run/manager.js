@@ -3,7 +3,8 @@ import { createRun, record, snapshot } from './conductor.js';
 import { checkReport } from './report.js';
 import { loadScenario } from './headless.js';
 import { replay } from '../engine/world.js';
-import { compare } from '../engine/score.js';
+import { compare, score } from '../engine/score.js';
+import { buildTrace } from '../trace/record.js';
 import { clockwork, clockworkMemory } from '../team/clockwork.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -26,7 +27,7 @@ export function clockworkTeam({ delayMs = 0 } = {}) {
 // different model is a different team.
 const groupKey = r => JSON.stringify([r.scenario, r.team, [...(r.models ?? [])].sort(), [...r.fixes].sort(), [...r.storm].sort((a, b) => a.at - b.at || a.crisis.localeCompare(b.crisis))]);
 
-export function createManager({ store, teams, turnTimeoutMs, onError = () => {} }) {
+export function createManager({ store, teams, turnTimeoutMs, onTrace, release, onError = () => {} }) {
   let current = null;
   let counter = 0;
   const watchers = new Set();
@@ -55,6 +56,10 @@ export function createManager({ store, teams, turnTimeoutMs, onError = () => {} 
       }
       run.status = ending;
       store.save(record(run));
+      if (run.turns.length) {
+        // The run is already safe on disk. A missing trace must not undo that.
+        try { onTrace?.(store.saveTrace({ ...buildTrace(run, { release }), score: score(run.world) })); } catch (e) { onError(e); }
+      }
       await teams[team].dispose?.(run);
       tell();
       return run;

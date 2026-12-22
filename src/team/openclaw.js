@@ -55,13 +55,18 @@ export function createOpenClawTeam({ subagent, agentId, turnTimeoutMs, logger })
     }
   }
 
-  async function turn({ run,  sessionKey, message, extraSystemPrompt, tools, timeoutMs }) {
-    const { runId, runtime } = await launch({ sessionKey, message, extraSystemPrompt, toolsAlsoAllow: tools, promptMode: 'minimal', lightContext: true, deliver: false });
-    if (runtime?.model) run.models.add(`${runtime.provider}/${runtime.model}`.replace(/^claude-cli\//, 'anthropic/'));
-    const result = await subagent.waitForRun({ runId, timeoutMs });
-    if (result.status !== 'ok') throw new Error(result.error ? String(result.error).slice(0, 300) : `the agent turn ended with "${result.status}"`);
-    const { messages } = await subagent.getSessionMessages({ sessionKey, limit: 6 });
-    return lastSaid(messages);
+  async function turn({ run, who, sessionKey, message, extraSystemPrompt, tools, timeoutMs }) {
+    const entry = { ...who, prompt: message, system: extraSystemPrompt, start: Date.now(), end: null, session: null, said: null, error: null };
+    run.turns.push(entry);
+    try {
+      const { runId, runtime } = await launch({ sessionKey, message, extraSystemPrompt, toolsAlsoAllow: tools, promptMode: 'minimal', lightContext: true, deliver: false });
+      if (runtime?.model) run.models.add(`${runtime.provider}/${runtime.model}`.replace(/^claude-cli\//, 'anthropic/'));
+      const result = await subagent.waitForRun({ runId, timeoutMs });
+      if (result.status !== 'ok') throw new Error(result.error ? String(result.error).slice(0, 300) : `the agent turn ended with "${result.status}"`);
+      const { messages } = await subagent.getSessionMessages({ sessionKey, limit: 6 });
+      entry.session = messages.findLast(m => m?.__openclaw?.cliSessionId)?.__openclaw.cliSessionId ?? null;
+      return entry.said = lastSaid(messages);
+    } catch (e) { entry.error = e.message; throw e; } finally { entry.end = Date.now(); }
   }
 
   return {
@@ -85,20 +90,23 @@ export function createOpenClawTeam({ subagent, agentId, turnTimeoutMs, logger })
         async execute(_call, params) { return answer(seat.run.act(seat.role.id, { ...params, type })); },
       }));
     },
+    // OpenClaw's general instructions cover servers, repositories and channel
+    // setup. A player has none of those, so it gets its own instructions only.
+    promptFor: sessionKey => seats.get(sessionKey)?.prompt,
     create(run) {
       const scenario = run.world.scenario;
-      for (const role of scenario.roles) seats.set(keyFor(run, role.id), { run, role });
+      for (const role of scenario.roles) seats.set(keyFor(run, role.id), { run, role, prompt: rolePrompt(scenario, role) });
       return ({ role, view }) => turn({
-        run,
-        sessionKey: keyFor(run, role.id), message: turnNotes(view), extraSystemPrompt: rolePrompt(scenario, role),
+        run, who: { role: role.id, agent: role.name, tick: view.tick },
+        sessionKey: keyFor(run, role.id), message: turnNotes(view), extraSystemPrompt: seats.get(keyFor(run, role.id)).prompt,
         tools: role.can.map(a => `snowglobe_${a}`), timeoutMs: turnTimeoutMs,
       });
     },
     async report(run) {
       const sessionKey = keyFor(run, 'director');
-      const seat = { run, director: true, draft: null };
+      const seat = { run, director: true, draft: null, prompt: directorPrompt() };
       seats.set(sessionKey, seat);
-      await turn({ run, sessionKey, message: directorNotes(run, evidence(run), score(run.world)), extraSystemPrompt: directorPrompt(), tools: ['snowglobe_report'], timeoutMs: turnTimeoutMs * 2 });
+      await turn({ run, who: { role: 'director', agent: 'Director', tick: null }, sessionKey, message: directorNotes(run, evidence(run), score(run.world)), extraSystemPrompt: seat.prompt, tools: ['snowglobe_report'], timeoutMs: turnTimeoutMs * 2 });
       if (!seat.draft) throw new Error('The Director did not send a report');
       return seat.draft;
     },

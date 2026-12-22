@@ -250,7 +250,7 @@ export function view(w, roleId) {
     inbox: me.inbox.map(m => ({ ...m, from: m.from })),
     lastResults,
     stock: pick(w, role, 'stock', (id, x) => ({ name: x.name, qty: w.stock[id] })),
-    stations: pick(w, role, 'stations', (id, x) => ({ name: x.name, up: w.stations[id].up, backAt: w.stations[id].backAt, perTurn: x.capacity, part: x.part ?? null })),
+    stations: pick(w, role, 'stations', (id, x) => ({ name: x.name, up: w.stations[id].up, backAt: w.stations[id].backAt, perTurn: x.capacity, part: x.part ?? null, repairTakes: x.repairTicks ?? 1 })),
     suppliers: pick(w, role, 'suppliers', (id, x) => ({ name: x.name, items: x.items })),
     orders: w.orders.filter(o => canSee(role, 'orders', o.id)).map(o => ({ id: o.id, name: o.name, item: o.item, qty: o.qty, due: o.due, weight: o.weight, shipped: o.onTime + o.late })),
   };

@@ -8,7 +8,7 @@ export function createRun({ id, scenario, options = {}, team, ask, turnTimeoutMs
   const world = createWorld(scenario, options);
   const run = {
     id, team, world, status: 'waiting', error: null, thinking: new Set(), notes: [], missed: [],
-    models: new Set(), stopRequested: false, done: null,
+    models: new Set(), stopRequested: false, done: null, turns: [], clock: { start: null, end: null, hours: [] },
   };
   const changed = kind => onChange(run, kind);
 
@@ -49,14 +49,18 @@ export function createRun({ id, scenario, options = {}, team, ask, turnTimeoutMs
 
   run.play = () => (run.done ??= (async () => {
     run.status = 'running';
+    run.clock.start = Date.now();
     try {
       while (world.phase !== 'finished' && !run.stopRequested) {
         beginTick(world);
+        const hour = { tick: world.tick, start: Date.now(), end: null };
+        run.clock.hours.push(hour);
         changed('tick');
         await Promise.all(world.scenario.roles.map(turnFor));
         const asked = world.scenario.roles.filter(r => world.roles[r.id].awayUntil <= world.tick).length;
         const silent = run.missed.filter(m => m.tick === world.tick).length;
         endTick(world);
+        hour.end = Date.now();
         changed('resolved');
         if (asked > 0 && silent === asked) throw new Error(`Nobody on the team answered in turn ${world.tick}: ${run.missed.at(-1).reason}`);
       }
@@ -65,6 +69,7 @@ export function createRun({ id, scenario, options = {}, team, ask, turnTimeoutMs
       run.status = 'failed';
       run.error = e.message;
     }
+    run.clock.end = Date.now();
     changed('end');
     return run;
   })());

@@ -1,6 +1,6 @@
 {
   "name": "openclaw-snowglobe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rehearse a crisis before it happens: OpenClaw agents play your team, you shake the globe.",
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,7 @@
     "demo": "node scripts/demo.js",
     "published": "node scripts/demo.js --published",
     "results": "node scripts/results.js examples/runs",
+    "traces": "node scripts/traces.js examples/traces",
     "balance": "node scripts/balance.js"
   },
   "peerDependencies": {
@@ -42,5 +43,8 @@
     "scenarios",
     "examples",
     "scripts"
-  ]
+  ],
+  "optionalDependencies": {
+    "@sentry/node": "^11.29.0"
+  }
 }

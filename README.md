@@ -33,7 +33,7 @@ Open the link it prints and press **Start rehearsal**. A scripted team plays, so
 ## Run it with OpenClaw agents
 
 1. Install [OpenClaw](https://docs.openclaw.ai/start/getting-started) 2026.12.18 or newer and connect a model.
-2. Install the plugin from this folder: `openclaw plugins install ./snowglobe`
+2. Install the plugin from this folder: `openclaw plugins install ./snowglobe`. It asks for conversation access. Snowglobe uses it for one thing: to give each role only its own instructions in place of OpenClaw's general ones. If the installer can't ask you, add `--accept-capabilities`.
 3. Add a player agent that may use Snowglobe's tools and nothing else:
 
    ```json5
@@ -53,11 +53,28 @@ Open the link it prints and press **Start rehearsal**. A scripted team plays, so
    }
    ```
 
-4. Restart the Gateway. Send `/snowglobe` in any OpenClaw chat to get the link to the live page.
+4. Optional, saves one model request per agent: set `tools: { toolSearch: false }` at the top level of the same file. Agents then get their tool definitions up front. The setting covers your whole OpenClaw, so leave it out if your other agents have many tools.
+5. Restart the Gateway. Send `/snowglobe` in any OpenClaw chat to get the link to the live page.
 
 You can also just ask your main agent: *"Rehearse the corner bakery with a broken oven, then tell me what to fix first."* It has tools to list scenarios, start a rehearsal, add a crisis, read the result and compare runs.
 
 A rehearsal of 10 turns with 5 roles makes about 50 short agent turns, plus one for the report.
+
+## Trace the agents with Sentry
+
+With a [Sentry](https://sentry.io) DSN, every rehearsal becomes one trace: each hour, each agent, each model request with its tokens, and each tool call.
+
+Sentry's package is optional, and a plain install leaves it out. Run `npm install` in this folder, then link the folder instead of copying it: `openclaw plugins install --link ./snowglobe`. Add your DSN to the OpenClaw config:
+
+```json5
+{ plugins: { entries: { snowglobe: { config: { sentryDsn: "https://...", sentryContent: false } } } } }
+```
+
+- **A tool that said "ok" can still be red.** Everybody acts at once, so an action is accepted first and settled when the hour closes. The trace marks a call as failed when its action failed, with the reason.
+- **Tokens are exact with the Claude CLI.** They come from Claude Code's own session log, request by request. With another model provider you still get the hours, the agents and their timing.
+- **Text stays home by default.** Set `sentryContent: true` to also send what the agents read and wrote. Your account details are never read into a trace.
+
+`examples/traces` holds six real rehearsals, three before and three after the fixes these traces led to. Compare them with `npm run traces`, or send one to your own project with `SENTRY_DSN=... node src/trace/send.js examples/traces/<file>`. That needs only the `npm install`.
 
 ## How it works
 
