@@ -1,0 +1,72 @@
+{
+  "id": "north-pole",
+  "title": "North Pole Workshop",
+  "tagline": "Ten hours, forty-eight gifts, one bench.",
+  "unit": "hour",
+  "ticks": 10,
+  "seed": 24,
+  "cash": 400,
+  "roles": [
+    { "id": "control", "name": "Marta", "title": "Control room", "emoji": "🎙️", "points": 3,
+      "brief": "You keep the whole picture. You see every order and the money, but not the shelves or the machines. You act only through messages.",
+      "can": ["message"], "sees": { "orders": "*", "cash": true } },
+    { "id": "stores", "name": "Juniper", "title": "Stores", "emoji": "📦", "points": 3,
+      "brief": "You count the shelves. You see all stock, but not the orders and not the suppliers. Nobody else can see raw materials unless you tell them.",
+      "can": ["message"], "sees": { "stock": "*" } },
+    { "id": "buyer", "name": "Alder", "title": "Buying", "emoji": "🧾", "points": 3,
+      "brief": "You are the only one who can buy things. You see suppliers, prices, deliveries on the way and the money, but not what is on the shelves.",
+      "can": ["message", "order"], "sees": { "suppliers": "*", "cash": true } },
+    { "id": "workshop", "name": "Pim", "title": "Workshop", "emoji": "🔨", "points": 4,
+      "brief": "You run the toy bench and the wrapping table. Toys must be made first and wrapped in a later hour. You see the order list, the stations and finished goods, but not raw materials.",
+      "can": ["message", "make", "repair"], "sees": { "stations": "*", "orders": "*", "stock": ["train", "bear", "train_box", "bear_box"] } },
+    { "id": "dispatch", "name": "Rudi", "title": "Sleigh dispatch", "emoji": "🛷", "points": 3,
+      "brief": "You load the sleigh. Only wrapped gifts can ship. You see the orders and the wrapped gifts, but not the workshop.",
+      "can": ["message", "ship"], "sees": { "orders": "*", "stock": ["train_box", "bear_box"] } }
+  ],
+  "stock": {
+    "wood": { "name": "wood", "qty": 40 },
+    "cloth": { "name": "cloth", "qty": 34 },
+    "motor": { "name": "motors", "qty": 14 },
+    "ribbon": { "name": "ribbon", "qty": 34 },
+    "gear": { "name": "spare gear", "qty": 0 },
+    "train": { "name": "unwrapped trains", "qty": 0 },
+    "bear": { "name": "unwrapped bears", "qty": 0 },
+    "train_box": { "name": "wrapped trains", "qty": 0 },
+    "bear_box": { "name": "wrapped bears", "qty": 0 }
+  },
+  "stations": {
+    "bench": { "name": "Toy bench", "capacity": 8, "part": "gear", "repairTicks": 1 },
+    "wrapping": { "name": "Wrapping table", "capacity": 10, "repairTicks": 1 }
+  },
+  "recipes": {
+    "build_train": { "name": "trains", "station": "bench", "inputs": { "wood": 2, "motor": 1 }, "output": { "item": "train", "qty": 1 } },
+    "sew_bear": { "name": "bears", "station": "bench", "inputs": { "cloth": 2 }, "output": { "item": "bear", "qty": 1 } },
+    "wrap_train": { "name": "wrapped trains", "station": "wrapping", "inputs": { "train": 1, "ribbon": 1 }, "output": { "item": "train_box", "qty": 1 } },
+    "wrap_bear": { "name": "wrapped bears", "station": "wrapping", "inputs": { "bear": 1, "ribbon": 1 }, "output": { "item": "bear_box", "qty": 1 } }
+  },
+  "suppliers": {
+    "frost": { "name": "Frost & Sons", "slipChance": 0.1, "items": { "wood": { "price": 3, "lead": 2 }, "cloth": { "price": 3, "lead": 2 }, "ribbon": { "price": 1, "lead": 1 } } },
+    "tinker": { "name": "Tinker Row", "slipChance": 0.1, "items": { "motor": { "price": 6, "lead": 2 }, "gear": { "price": 25, "lead": 2 } } }
+  },
+  "orders": [
+    { "id": "lapland", "name": "Lapland village", "item": "train_box", "qty": 12, "due": 5, "weight": 2 },
+    { "id": "hospital", "name": "Children's hospital", "item": "bear_box", "qty": 10, "due": 6, "weight": 4 },
+    { "id": "harbour", "name": "Harbour school", "item": "train_box", "qty": 12, "due": 9, "weight": 2 },
+    { "id": "mountain", "name": "Mountain shelter", "item": "bear_box", "qty": 14, "due": 10, "weight": 3 }
+  ],
+  "crises": {
+    "bench_break": { "name": "The toy bench breaks", "fact": "The toy bench has stopped. It needs one spare gear before it can be repaired.", "notices": ["workshop"], "effects": [{ "type": "station_down", "station": "bench" }] },
+    "hospital_grows": { "name": "The hospital needs more bears", "fact": "The children's hospital now needs 14 bears instead of 10, with the same deadline.", "notices": ["control"], "effects": [{ "type": "order_change", "order": "hospital", "addQty": 4 }] },
+    "tinker_closed": { "name": "Tinker Row is snowed in", "fact": "Tinker Row is snowed in and will not answer for the next 4 hours.", "notices": ["buyer"], "effects": [{ "type": "supplier_down", "supplier": "tinker", "ticks": 4 }] },
+    "wet_ribbon": { "name": "Meltwater ruins the ribbon", "fact": "Meltwater got into the stores and half of the ribbon is ruined.", "notices": ["stores"], "effects": [{ "type": "stock_loss", "item": "ribbon", "fraction": 0.5 }] },
+    "lines_down": { "name": "The phone lines go down", "fact": "The phone lines are down for 2 hours, so no messages get through.", "notices": ["control"], "effects": [{ "type": "comms_down", "ticks": 2 }] },
+    "stores_ill": { "name": "The stores keeper falls ill", "fact": "Juniper has gone home ill for 3 hours.", "notices": ["control"], "effects": [{ "type": "role_absent", "role": "stores", "ticks": 3 }] }
+  },
+  "storm": [{ "at": 3, "crisis": "bench_break" }, { "at": 4, "crisis": "hospital_grows" }],
+  "fixes": {
+    "spare_gear": { "name": "Keep one spare gear on the shelf", "patch": [{ "op": "add_stock", "item": "gear", "qty": 1 }] },
+    "shared_shelves": { "name": "Let the buyer see the shelves", "patch": [{ "op": "see", "role": "buyer", "sees": { "stock": "*" } }] },
+    "second_supplier": { "name": "Sign up a second parts supplier", "patch": [{ "op": "add_supplier", "id": "harbour_parts", "supplier": { "name": "Harbour Parts", "slipChance": 0, "items": { "motor": { "price": 9, "lead": 1 }, "gear": { "price": 40, "lead": 1 } } } }] },
+    "bench_alarm": { "name": "Wire a bench alarm to the buyer", "patch": [{ "op": "notice", "crisis": "bench_break", "role": "buyer" }] }
+  }
+}

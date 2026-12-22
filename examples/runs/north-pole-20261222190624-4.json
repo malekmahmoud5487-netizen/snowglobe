@@ -1,0 +1,1638 @@
+{
+ "version": 1,
+ "id": "north-pole-20261222190624-4",
+ "status": "finished",
+ "error": null,
+ "team": "openclaw",
+ "scenario": "north-pole",
+ "fixes": [
+  "spare_gear"
+ ],
+ "seed": 2,
+ "storm": [
+  {
+   "at": 3,
+   "crisis": "bench_break"
+  },
+  {
+   "at": 4,
+   "crisis": "hospital_grows"
+  }
+ ],
+ "decisions": [
+  {
+   "tick": 1,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Stock at turn 1: 40 wood, 34 cloth, 14 motors, 34 ribbon, 1 spare gear. No trains or bears made or wrapped yet. Which orders are due, and when?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "Please send me the shelf counts for wood, cloth, ribbon, motor and gear, and anything you know is short. I can't see stock and have 400 to spend.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Orders: 12 train_box due hour 5 (weight 2), 10 bear_box due hour 6 (weight 4), 12 train_box due hour 9 (weight 2), 14 bear_box due hour 10 (weight 3). Tell me your machine limits and what each box needs.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Stock at turn 1: 40 wood, 34 cloth, 14 motors, 34 ribbon, 1 spare gear. I can't see orders; check needs with Marta (control) before buying.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Which orders are due, with quantities, deadlines and weights? I have 400 to spend. Wood, cloth, motors and gears take about 2 turns, ribbon about 1.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Orders: 12 train_box due hour 5 (weight 2), 10 bear_box due hour 6 (weight 4), 12 train_box due hour 9 (weight 2), 14 bear_box due hour 10 (weight 3). I can only ship wrapped gifts; none are wrapped yet.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Stock at turn 1: 40 wood, 34 cloth, 14 motors, 34 ribbon, 1 spare gear. No finished or wrapped toys. What does each train and bear use up?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "We must ship 24 train_box (12 by hour 5, 12 by hour 9) and 24 bear_box (10 by hour 6, 14 by hour 10). Please tell Alder and me what stock you have and what looks short.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "What parts does each toy need, and what are you short of? Prices each: wood 3, cloth 3, ribbon 1, motor 6, gear 25. About 2 turns to arrive, ribbon about 1.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "build_train",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 1,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Orders total 24 train_box (12 due hour 5, 12 due hour 9) and 24 bear_box (10 due hour 6, 14 due hour 10). Hospital bears, due hour 6, carry the highest weight.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "We have 400 money for 24 train_box (12 by hour 5, 12 by hour 9) and 24 bear_box (10 by hour 6, 14 by hour 10). Check shortages with Juniper, and tell me prices and delivery times.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "I can't see raw materials. Please tell me your counts of wood, motors, cloth, ribbon and gears. Next hour I plan 4 trains + 4 bears (8 wood, 4 motors, 8 cloth) and wrapping 8 trains (8 ribbon).",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "All four orders need in total 48 wood, 24 motors, 48 cloth and 48 ribbon, plus a spare gear for bench repairs. Please check with Juniper what is in stock and buy the shortfall early.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Orders: lapland 12 train_box due hour 5 (weight 2); hospital 10 bear_box hour 6 (weight 4); harbour 12 train_box hour 9 (weight 2); mountain 14 bear_box hour 10 (weight 3). What are your sleigh limits and travel times?",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "tinker",
+    "item": "motor",
+    "qty": 10
+   }
+  },
+  {
+   "tick": 2,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_train",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 2,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "frost",
+    "item": "cloth",
+    "qty": 14
+   }
+  },
+  {
+   "tick": 2,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "build_train",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 2,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "frost",
+    "item": "wood",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Now: 24 wood, 34 cloth, 6 motors, 34 ribbon, 1 gear. To finish 24 trains + 24 bears we're short 10 motors, 8 wood, 14 cloth, 14 ribbon (ribbon assumes 1 per bear box). Motors run out first.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Juniper's turn 1 stock: 40 wood, 34 cloth, 14 motors, 34 ribbon, 1 spare gear. My guess: motors run short for 24 trains; confirm needs per box with Pim. Weights: hospital 4, mountain 3, lapland 2, harbour 2.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 2,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Juniper's turn 1 stock: 40 wood, 34 cloth, 14 motors, 34 ribbon, 1 spare gear; nothing made yet. Please tell Alder what each train_box and bear_box needs, so he can buy what is short.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Now: 24 wood, 34 cloth, 6 motors, 34 ribbon, 1 spare gear, 8 unwrapped trains. Your plan fits, but leaves only 2 motors, so 2 more trains until Alder gets more.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Train: 2 wood, 1 motor, 1 ribbon. Bear: 2 cloth, 1 ribbon. Going by Juniper's turn 1 stock, all orders are short 10 motors, 14 cloth, 8 wood, 14 ribbon (140 total at your prices). Please order now, motors and cloth first.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Now: 24 wood, 34 cloth, 6 motors, 34 ribbon, 8 unwrapped trains. For all orders we're short 10 motors, 8 wood, 14 cloth, 14 ribbon (ribbon assumes 1 per bear box). I've told Alder.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "frost",
+    "item": "ribbon",
+    "qty": 14
+   }
+  },
+  {
+   "tick": 3,
+   "role": "workshop",
+   "action": {
+    "type": "repair",
+    "station": "bench"
+   }
+  },
+  {
+   "tick": 3,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Full shortfall is ordered: 10 motors and 8 wood expected hour 4, 14 cloth expected hour 5, 14 ribbon ordered this turn, about 1 turn. Tell me if anything breaks or runs short.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Juniper counts 8 unwrapped trains, 6 motors, 34 cloth. Suggested order: 4 more trains for lapland (hour 5), then 10 bears for hospital (hour 6, top weight). If both can't fit, put hospital first and tell me.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_train",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 3,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Shortfall for all four orders is ordered: 10 motors and 8 wood expected hour 4, 14 cloth hour 5, 14 ribbon ordered this turn (about 1 turn). About 260 money left for surprises.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 3,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Money left is 274, so 126 is spent. What did you order and when does it land? Juniper's shortfall for all orders: 10 motors, 8 wood, 14 cloth, 14 ribbon. Please cover whatever is not yet ordered.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Now: 16 wood, 26 cloth, 2 motors, 26 ribbon; 4 trains + 4 bears unwrapped, 8 trains wrapped. Wrapping those 4 trains makes the 12 due by hour 5. 10 bear boxes are due by hour 6, so 6 more bears (12 cloth) are needed.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "The toy bench stopped this hour and needs 1 gear. I'm repairing it now with Juniper's only spare. If budget allows after motors, cloth, wood and ribbon, please buy 1 gear in case it stops again.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 3,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Juniper reports 8 unwrapped trains and no bears yet. Lapland (12 train_box, hour 5) and hospital (10 bear_box, hour 6) come first. Tell Pim and me the latest hour boxes must be ready for each.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "lapland",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 3,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "No deliveries on the shelf yet. Now 16 wood, 26 cloth, 2 motors, 26 ribbon. Still short for all orders: 10 motors, 8 wood, 14 cloth, 14 ribbon. What have you ordered, and when does it land?",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "I have no sleigh limit or travel time in my notes; I only know that gifts must be wrapped to ship. 8 trains were wrapped this hour and I'm sending them to lapland, which needs 4 more by hour 5. No bears wrapped yet.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Now: 8 trains wrapped, 4 trains and 4 bears unwrapped. Wrapping 4 more trains covers the 12 due by hour 5. Only 2 motors left and no deliveries seen yet, so the hour 9 trains depend on Alder's motors.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "tinker",
+    "item": "gear",
+    "qty": 1
+   }
+  },
+  {
+   "tick": 4,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "10 motors, 8 wood and 14 ribbon have left my on-the-way list, so I think they landed this hour. Please confirm the counts. 14 cloth is due hour 5, and 1 gear ordered now takes about 2 turns.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Wood, motors and ribbon are up and now cover all remaining orders. Cloth hasn't risen: 26 on the shelf, 40 needed for the last 20 bears, so still 14 short. Is cloth on order? Spare gears are now 0.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "I've ordered 1 backup gear, about 2 turns away. Motors, wood and ribbon are off my on-the-way list, so probably landed; Juniper can confirm. 14 cloth is due hour 5.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 4,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital now needs 14 bears, not 10, still due hour 6. Please wrap the last 4 lapland trains (hour 5), then make and wrap 14 bears before any harbour trains. Tell me if that can't fit.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 4,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "lapland",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Now: 24 wood, 26 cloth, 12 motors, 32 ribbon, 0 gears; 4 trains + 4 bears wrapped, none unwrapped. Please make 6 bears first (12 cloth): 10 bear boxes are due by hour 6. Wood and motors cover the last 12 trains.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "hospital",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 4,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 4,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Hospital now needs 14 bears, not 10, still due hour 6. By my count that adds 8 cloth and 4 ribbon to your existing orders (2 cloth, 1 ribbon per bear box). Please order them now; money left is 260.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "On the shelf now: 4 wrapped trains and 4 wrapped bears. Marta's orders: 12 trains by hour 5, 10 bears by hour 6. 8 other wrapped trains have left the shelf; I'm guessing you shipped them.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital now wants 14 bear_box, up from 10, due hour 6. I'm shipping 4 now, so 10 more are needed, wrapped by the end of hour 5 so I can ship in hour 6. Lapland's last 4 trains are going now.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "The hospital order now shows 14 bear_box, up from 10. That needs 8 more cloth and 4 more ribbon on top of what you've ordered. Please buy them now. The bench is running again, and the spare gear is used.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Hospital now needs 14 bear_box, not 10, still due hour 6. Send the first 14 wrapped bears there before mountain, and the next 4 wrapped trains to lapland by hour 5.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 4,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Hospital now shows 14 bear_box, not 10. Bench makes 8 toys an hour, so I can have 12 wrapped by hour 6 and the last 2 at hour 7. Can the hospital accept 2 late, or can the deadline move?",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Hospital now shows 14 bear_box due hour 6. 4 are wrapped now, I plan 8 more ready at hour 6 and the last 2 at hour 7. Please keep all bear boxes for the hospital until its 14 are shipped, then mountain.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Lapland is complete: 12 of 12 trains shipped. Hospital has 4 of 14 bears. Pim plans 8 more at hour 6 and the last 2 at hour 7, so 2 would be late unless wrapping speeds up.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "I have no sign the hospital deadline can move, so plan on hour 6. Late goods count half, so get 12 wrapped by hour 6 and the last 2 right after. Then 12 harbour trains (hour 9), then 14 mountain bears (hour 10).",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Confirmed: the 10 motors, 8 wood, 14 ribbon and 14 cloth have all landed. Now 24 wood, 24 cloth, 12 motors, 32 ribbon: exactly enough for all remaining orders, with no spares. Gears: 0.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "frost",
+    "item": "cloth",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 5,
+   "role": "buyer",
+   "action": {
+    "type": "order",
+    "supplier": "frost",
+    "item": "ribbon",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 5,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 5,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Agreed: all bears go to hospital until its 14 are shipped, then mountain. 4 have shipped, 10 to go. Your last 2 at hour 7 would miss the hour 6 deadline; can you get all 10 ready for hour 6?",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Please wrap the 8 unwrapped bears now: at least 6 are needed for the hour 6 order. Stock is 24 wood, 24 cloth, 12 motors, 32 ribbon, exactly enough for the last 12 trains + 12 bears and all wrapping. 0 spare gears.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Lapland is complete, thank you. Hospital has 4 of 14: ship every wrapped bear there as soon as it is ready, don't wait for a full load. Pim expects 12 wrapped by hour 6 and the last 2 at hour 7; late ones still count half.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 5,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "14 cloth was due this hour and is off my on-the-way list, so it has probably landed; please confirm. I've also ordered 8 cloth (about 2 turns) and 4 ribbon (about 1) for 4 extra hospital bears. 1 gear is due hour 6.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "build_train",
+    "batches": 6
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "All materials for the remaining orders are now on the shelf, with none spare. 8 bears await wrapping; 6 are needed for hour 6. 12 trains and 4 bears have left the wrapped shelf, I assume shipped. 0 spare gears.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "Hospital now needs 14 bears, not 10, so 28 bears in total. Please recount cloth, ribbon, motors and wood against what is left to make, and tell Alder and me of any gap or late delivery.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "14 by hour 6 can't fit: 4 shipped, 8 being wrapped for hour 6, last 2 being sewn now and wrapped for hour 7. The spare 6 bench slots go to harbour trains, which doesn't delay the hospital.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "hospital",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 6,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "I'm shipping your 8 bears to hospital now, making 12 of 14. Still to wrap: 2 bears for hospital, 12 trains for harbour by the end of hour 8, and 14 bears for mountain by the end of hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Extra 8 cloth is expected hour 7; the 4 ribbon and backup gear are probably landing this hour. Juniper counts 24 cloth on the shelf, so please use it for the hospital bears first; the later cloth can go to the hour 10 bears.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Juniper has all materials for the remaining orders but 0 spare gears. If a gear is affordable, please order 1 now as cover for a breakdown, since it takes about 2 turns. Money left is 207.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Recount for 28 bears: only gap is 8 cloth, which Alder has ordered. Wood, motors, ribbon exactly cover the rest. Hospital: 8 wrapped now + 4 I assume shipped = 12; the last 2 are unwrapped, so likely late.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_train",
+    "batches": 6
+   }
+  },
+  {
+   "tick": 6,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Bought for the 4 extra hospital bears: 8 cloth, expected hour 7, and 4 ribbon, probably landing this hour. I suggested Pim use shelf cloth for the hospital first. 207 money left; tell me if any order changes.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Your plan is good: last 2 hospital bears first, spare slots to harbour trains. Juniper has all materials but 0 spare gears; I've asked Alder for one. Is any machine at risk of failing before hour 10?",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "build_train",
+    "batches": 6
+   }
+  },
+  {
+   "tick": 6,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 6,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Next shipments: the first 10 wrapped bears go to hospital to complete its 14, then later bears to mountain (14 by hour 10). All wrapped trains go to harbour (12 by hour 9). Ship each batch as soon as it is wrapped.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "buyer",
+    "text": "Confirmed: 14 cloth, 4 ribbon and 1 gear have landed. Now 20 cloth, 28 ribbon, 12 wood, 6 motors, 1 gear. Your 8 cloth on the way closes the only gap for 28 bears; nothing else is needed.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital now needs 14 bears, not 10, same hour 6 deadline. Please wrap the 2 unwrapped bears first, then the 6 trains. Now 12 wood, 20 cloth, 6 motors, 28 ribbon, 1 gear; still to make: 6 trains, 14 bears.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 7,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "hospital",
+    "qty": 2
+   }
+  },
+  {
+   "tick": 7,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "harbour",
+    "qty": 6
+   }
+  },
+  {
+   "tick": 7,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "The backup gear I ordered in hour 4 has landed and Juniper counts 1 on the shelf, so I haven't bought another. If the bench uses it, tell me and I'll replace it. The last 8 cloth was due this hour. 207 money left.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_train",
+    "batches": 6
+   }
+  },
+  {
+   "tick": 7,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Hospital had 12 of 14 by hour 6; I'm shipping its last 2 bears now, one hour late. 6 trains are going to harbour now, which leaves 6 due by hour 9. All further bears go to mountain, which needs 14 by hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "stores",
+    "text": "Alder expects the 8 cloth at hour 7. Has it landed, and is there enough on the shelf for all 14 mountain bears? Please tell Pim and me your current count, including finished and unwrapped toys.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "The 8 cloth landed. Now 24 cloth, 20 ribbon, 0 wood, 0 motors, 1 gear: exactly enough. Left: wrap 6 trains (due hour 9) and 2 bears, then make and wrap 12 more bears (due hour 10).",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 7,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 7,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital has 12 of 14, so wrap its last 2 bears first. Then finish 12 harbour trains by hour 9 and 14 mountain bears by hour 10. Alder expects 8 more cloth at hour 7. Do both fit? Tell me any shortfall now.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Ready on the shelf: 2 wrapped bears and 6 wrapped trains. Please send the 2 bears to the children's hospital first: it now needs 14, was due hour 6, and by my count has had 12. The trains are for hour 9.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 7,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Both stations are running and I see no warning signs, but the bench stopped without notice at hour 3, so I can't rule it out. Juniper now counts 1 spare gear. After this hour only 4 mountain bears are left to sew, at hour 8.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "The 8 cloth landed, so materials now exactly cover everything left. Wrapped: 6 trains, 2 bears. Unwrapped: 6 trains, 2 bears. Still to make: 12 bears for hour 10. By my count the hospital still needs the 2 wrapped bears.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 8,
+   "role": "buyer",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "The last 8 cloth has arrived, so everything I ordered is in. If you're short of anything or the bench used the spare gear, tell me right away: most parts take about 2 turns, so time is nearly out to reorder.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 8,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "harbour",
+    "qty": 6
+   }
+  },
+  {
+   "tick": 8,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "sew_bear",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 8,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "mountain",
+    "qty": 2
+   }
+  },
+  {
+   "tick": 8,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital is complete, and I'm shipping harbour's last 6 trains now, so no more trains are needed. 2 bears are going to mountain now; it needs 12 more, wrapped by the end of hour 9 so I can ship in hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Hospital is complete. Please wrap the last 6 harbour trains first (hour 9), and fill every spare wrapping slot with mountain bears so all 14 are wrapped in time for hour 10. Tell Rudi and me at once if a station stops.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Both fit, no shortfall. The last 6 harbour trains are wrapped and ready to ship. Mountain: 2 bears wrapped, 8 being wrapped now, last 4 being sewn now and wrapped at hour 9, ready for hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Yes, the 8 cloth landed and there's enough for all 14 mountain bears: 2 wrapped, 8 unwrapped, 8 cloth for the last 4, and 12 ribbon to wrap 12. Also 6 wrapped trains, 0 unwrapped. Wood and motors are 0, none needed.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Hospital is complete, thank you. Left: 6 trains to harbour by hour 9 and 14 bears to mountain by hour 10. Ship bears each hour as they are wrapped, and keep an action free at hour 10 for the last batch.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "The last 6 harbour trains are wrapped and ready to ship by hour 9. Mountain bears: 2 wrapped now, 8 more ready at hour 9, and the last 4 ready at hour 10, so please keep room for a shipment in hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Now: 8 cloth, 12 ribbon, 1 gear; 8 bears unwrapped, 2 bears + 6 trains wrapped. Please wrap the 8 bears and make the last 4 this hour, then wrap those 4 next hour. That completes the 14 due by hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Ready on the shelf: 6 wrapped trains, the last of the 12 due by hour 9, and 2 wrapped bears for the 14 mountain bears due by hour 10. The other 12 bears are still to be wrapped, 4 of them still to be made.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "mountain",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 9,
+   "role": "workshop",
+   "action": {
+    "type": "make",
+    "recipe": "wrap_bear",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 9,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "workshop",
+    "text": "Only 4 unwrapped bears are left, with exactly 4 ribbon to wrap them. If they aren't already being wrapped this hour, please do it first: they're the last of the 14 due by hour 10.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "control",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Harbour is complete. Mountain has 2 of 14 bears: Pim expects 8 more wrapped about now and the last 4 ready for hour 10. Please ship everything wrapped at hour 10, so all 12 remaining go on time.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "dispatch",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Harbour is complete: 12 of 12 trains shipped on time. 8 bears are going to mountain now, making 10 of 14. Pim expects the last 4 at hour 10, and I'll keep an action free to ship them then.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "workshop",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "Mountain: 8 wrapped bears are ready now, and I'm wrapping the last 4 this hour, ready at hour 10. Please ship everything left in hour 10 to complete the 14.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "dispatch",
+    "text": "At the start of hour 9 there were 8 wrapped bears on the shelf and 4 more to wrap. Please ship every wrapped bear left in hour 10: with the 2 that already left the shelf, they make the 14 mountain bears.",
+    "about": null
+   }
+  },
+  {
+   "tick": 9,
+   "role": "stores",
+   "action": {
+    "type": "message",
+    "to": "control",
+    "text": "Count at hour 9: 8 wrapped bears, 4 unwrapped, 4 ribbon, no trains left on the shelf. The last 6 trains and 2 mountain bears have left the shelf, I assume shipped. Those 12 bears complete the mountain order.",
+    "about": null
+   }
+  },
+  {
+   "tick": 10,
+   "role": "dispatch",
+   "action": {
+    "type": "ship",
+    "order": "mountain",
+    "qty": 4
+   }
+  }
+ ],
+ "notes": [
+  {
+   "tick": 1,
+   "role": "stores",
+   "text": "I sent the full opening stock count to Marta, Alder and Pim, because nobody else can see raw materials."
+  },
+  {
+   "tick": 1,
+   "role": "buyer",
+   "text": "I bought nothing yet and asked Stores, Control and Workshop for stock, orders and parts needs, so the 400 goes on real shortages."
+  },
+  {
+   "tick": 1,
+   "role": "dispatch",
+   "text": "I sent Pim and Alder the order quantities and deadlines so they can prioritise; nothing shipped because no gifts are wrapped yet."
+  },
+  {
+   "tick": 1,
+   "role": "control",
+   "text": "I sent Pim, Juniper and Alder the order deadlines and asked for limits, stock and prices, so we can plan; Rudi still needs briefing next turn."
+  },
+  {
+   "tick": 1,
+   "role": "workshop",
+   "text": "I started 8 trains for Lapland's hour 5 deadline, and sent Juniper and Alder our material needs so later batches don't stall."
+  },
+  {
+   "tick": 2,
+   "role": "dispatch",
+   "text": "I took no action this hour because no gifts are wrapped, and Pim and Alder already have the order deadlines."
+  },
+  {
+   "tick": 2,
+   "role": "buyer",
+   "text": "I ordered 10 motors, 14 cloth and 8 wood to cover the shortfall against Juniper's counts; 14 ribbon is still to buy next turn."
+  },
+  {
+   "tick": 2,
+   "role": "control",
+   "text": "I briefed Rudi on all four orders and gave Alder and Pim the stock count, so shortages can be bought early."
+  },
+  {
+   "tick": 2,
+   "role": "workshop",
+   "text": "I wrapped 8 trains and started 4 trains and 4 bears for the earliest deadlines, and sent Alder our exact shortfall so later orders aren't held up."
+  },
+  {
+   "tick": 2,
+   "role": "stores",
+   "text": "I sent everyone current counts and estimated shortfalls, so Alder can buy motors first and Pim can plan around only 6 motors."
+  },
+  {
+   "tick": 3,
+   "role": "buyer",
+   "text": "I ordered the last 14 ribbon and told Pim and Marta the delivery times, so they can plan around the parts arriving."
+  },
+  {
+   "tick": 3,
+   "role": "workshop",
+   "text": "I put our only spare gear into repairing the stopped bench, and wrapped 4 trains and 4 bears to keep Lapland and the hospital moving."
+  },
+  {
+   "tick": 3,
+   "role": "control",
+   "text": "I asked Pim to finish lapland's trains then hospital's bears, and asked Alder and Rudi for delivery and cutoff times, because those deadlines come first."
+  },
+  {
+   "tick": 3,
+   "role": "dispatch",
+   "text": "I shipped 8 trains to Lapland, the earliest deadline, and told Marta that 4 more are needed and I know of no sleigh limits."
+  },
+  {
+   "tick": 3,
+   "role": "stores",
+   "text": "I gave Pim, Alder and Marta updated counts, because the first deadlines are near and only 2 motors remain for later trains."
+  },
+  {
+   "tick": 4,
+   "role": "buyer",
+   "text": "I ordered one backup gear in case the bench stops again, and asked Juniper to confirm the motors, wood and ribbon arrived."
+  },
+  {
+   "tick": 4,
+   "role": "stores",
+   "text": "I warned Alder that cloth is 14 short, asked Pim to prioritise 6 bears, and told Rudi which boxes are ready to ship."
+  },
+  {
+   "tick": 4,
+   "role": "dispatch",
+   "text": "I sent Lapland's last 4 trains and 4 hospital bears, and told Pim the hospital now needs 14, so 10 more by hour 5."
+  },
+  {
+   "tick": 4,
+   "role": "control",
+   "text": "I told Pim, Alder and Rudi that hospital now needs 14 bears, so building, buying and shipping all match the top-weight order."
+  },
+  {
+   "tick": 4,
+   "role": "workshop",
+   "text": "I started 8 bears because the hospital order rose to 14; I expect 12 wrapped by hour 6 and 2 late, and warned the team."
+  },
+  {
+   "tick": 5,
+   "role": "dispatch",
+   "text": "Lapland is fully shipped; with no wrapped stock, I warned Marta and Pim that 2 hospital bears would miss hour 6 under Pim's plan."
+  },
+  {
+   "tick": 5,
+   "role": "buyer",
+   "text": "I ordered 8 cloth and 4 ribbon for the four extra hospital bears, and asked Juniper to confirm the earlier 14 cloth landed."
+  },
+  {
+   "tick": 5,
+   "role": "stores",
+   "text": "I confirmed to Alder that everything landed, asked Pim to wrap 8 bears for hour 6, and told Marta materials now cover all orders."
+  },
+  {
+   "tick": 5,
+   "role": "control",
+   "text": "I told Pim and Rudi to rush hospital bears without holding partial loads, and asked Juniper to recount stock, because late goods count half."
+  },
+  {
+   "tick": 5,
+   "role": "workshop",
+   "text": "I'm wrapping 8 bears and sewing the last 2 for the hospital, and used the 6 spare bench slots to get ahead on harbour trains."
+  },
+  {
+   "tick": 6,
+   "role": "dispatch",
+   "text": "I sent all 8 wrapped bears to the hospital, its deadline hour, and gave Pim the remaining list: 2 hospital bears, harbour trains, mountain bears."
+  },
+  {
+   "tick": 6,
+   "role": "buyer",
+   "text": "I bought nothing new since known needs are covered, and suggested Pim use shelf cloth for hospital bears first because extra cloth lands hour 7."
+  },
+  {
+   "tick": 6,
+   "role": "workshop",
+   "text": "I'm wrapping the hospital's last 2 bears and 6 harbour trains, and started 6 trains and 2 bears to stay ahead of the remaining deadlines."
+  },
+  {
+   "tick": 6,
+   "role": "control",
+   "text": "I asked Alder for a spare gear, confirmed Pim's plan and gave Rudi the shipping sequence, because a breakdown now has no cover."
+  },
+  {
+   "tick": 6,
+   "role": "stores",
+   "text": "I told Marta and Alder that 8 cloth is the only gap, and asked Pim to wrap the hospital's last 2 bears first."
+  },
+  {
+   "tick": 7,
+   "role": "buyer",
+   "text": "I held off on a second gear because Juniper confirms one is on the shelf, and told Marta I'll replace it if used."
+  },
+  {
+   "tick": 7,
+   "role": "dispatch",
+   "text": "I shipped the hospital's last 2 bears, an hour late, plus 6 trains to harbour, so harbour needs 6 more by hour 9."
+  },
+  {
+   "tick": 7,
+   "role": "control",
+   "text": "I asked Juniper to confirm the cloth and Pim to forecast harbour and mountain, so any shortfall shows while there is time to act."
+  },
+  {
+   "tick": 7,
+   "role": "workshop",
+   "text": "I'm wrapping the final 6 harbour trains and 2 bears, and sewing 8 more, which leaves only 4 mountain bears to sew next hour."
+  },
+  {
+   "tick": 7,
+   "role": "stores",
+   "text": "I told Pim, Rudi and Marta that materials cover everything left, and asked Rudi to send the hospital's last 2 bears first."
+  },
+  {
+   "tick": 8,
+   "role": "buyer",
+   "text": "I bought nothing because every delivery has arrived and no shortage is reported, and asked Pim to flag any last-minute need now."
+  },
+  {
+   "tick": 8,
+   "role": "dispatch",
+   "text": "I shipped harbour's last 6 trains ahead of hour 9 and 2 bears to mountain, and told Pim that mountain needs 12 more."
+  },
+  {
+   "tick": 8,
+   "role": "control",
+   "text": "I asked Pim to wrap harbour's trains first and Rudi to ship bears hourly, so both remaining orders can meet their deadlines."
+  },
+  {
+   "tick": 8,
+   "role": "workshop",
+   "text": "I'm wrapping 8 mountain bears and sewing the final 4, so all 14 should be ready to ship by hour 10."
+  },
+  {
+   "tick": 8,
+   "role": "stores",
+   "text": "I confirmed to Marta that all 14 mountain bears are covered, and gave Pim and Rudi the remaining steps to meet hours 9 and 10."
+  },
+  {
+   "tick": 9,
+   "role": "buyer",
+   "text": "I took no action this turn: all my orders have arrived, nobody has reported a shortage, and most parts ordered now would land too late."
+  },
+  {
+   "tick": 9,
+   "role": "control",
+   "text": "I gave Rudi the final mountain bear numbers so the remaining 12 ship by hour 10; everything else has shipped, with two hospital bears late."
+  },
+  {
+   "tick": 9,
+   "role": "dispatch",
+   "text": "I shipped 8 bears to mountain, making 10 of 14, and told Marta I'll ship the last 4 in hour 10 once wrapped."
+  },
+  {
+   "tick": 9,
+   "role": "workshop",
+   "text": "I'm wrapping the last 4 mountain bears and told Rudi to ship all that remain in hour 10, which would complete the final order."
+  },
+  {
+   "tick": 9,
+   "role": "stores",
+   "text": "I pointed Pim, Rudi and Marta to the last 12 bears, because they complete the mountain order due by hour 10."
+  },
+  {
+   "tick": 10,
+   "role": "buyer",
+   "text": "I bought nothing in this final turn because nothing could arrive in time; all my orders were delivered, with 207 money left."
+  },
+  {
+   "tick": 10,
+   "role": "stores",
+   "text": "I sent nothing this turn, since messages arrive too late; the last 4 wrapped bears are on the shelf for Rudi to ship this hour."
+  },
+  {
+   "tick": 10,
+   "role": "control",
+   "text": "I sent nothing this turn because messages would arrive too late; Rudi already plans to ship mountain's last 4 bears, which I haven't seen confirmed."
+  },
+  {
+   "tick": 10,
+   "role": "workshop",
+   "text": "I made nothing this hour because all toys are made and wrapped; the last 4 mountain bears are ready for Rudi to ship now."
+  },
+  {
+   "tick": 10,
+   "role": "dispatch",
+   "text": "I shipped the last 4 bears to mountain, completing all four orders in full; only 2 hospital bears went late, by one hour."
+  }
+ ],
+ "missed": [],
+ "score": {
+  "score": 97.4,
+  "ordersMet": 3,
+  "ordersTotal": 4,
+  "orders": [
+   {
+    "id": "lapland",
+    "name": "Lapland village",
+    "qty": 12,
+    "due": 5,
+    "weight": 2,
+    "onTime": 12,
+    "late": 0
+   },
+   {
+    "id": "hospital",
+    "name": "Children's hospital",
+    "qty": 14,
+    "due": 6,
+    "weight": 4,
+    "onTime": 12,
+    "late": 2
+   },
+   {
+    "id": "harbour",
+    "name": "Harbour school",
+    "qty": 12,
+    "due": 9,
+    "weight": 2,
+    "onTime": 12,
+    "late": 0
+   },
+   {
+    "id": "mountain",
+    "name": "Mountain shelter",
+    "qty": 14,
+    "due": 10,
+    "weight": 3,
+    "onTime": 14,
+    "late": 0
+   }
+  ],
+  "cashLeft": 207,
+  "messages": 84,
+  "failedActions": 0,
+  "spread": [
+   {
+    "fact": "F1",
+    "crisis": "bench_break",
+    "struck": 3,
+    "reached": [
+     {
+      "role": "buyer",
+      "tick": 4,
+      "via": "workshop",
+      "delay": 1
+     },
+     {
+      "role": "workshop",
+      "tick": 3,
+      "via": "saw it",
+      "delay": 0
+     }
+    ],
+    "never": [
+     "control",
+     "stores",
+     "dispatch"
+    ]
+   },
+   {
+    "fact": "F2",
+    "crisis": "hospital_grows",
+    "struck": 4,
+    "reached": [
+     {
+      "role": "control",
+      "tick": 4,
+      "via": "saw it",
+      "delay": 0
+     },
+     {
+      "role": "stores",
+      "tick": 6,
+      "via": "control",
+      "delay": 2
+     },
+     {
+      "role": "buyer",
+      "tick": 5,
+      "via": "control",
+      "delay": 1
+     },
+     {
+      "role": "workshop",
+      "tick": 5,
+      "via": "control",
+      "delay": 1
+     },
+     {
+      "role": "dispatch",
+      "tick": 5,
+      "via": "control",
+      "delay": 1
+     }
+    ],
+    "never": []
+   }
+  ],
+  "blockers": []
+ },
+ "report": {
+  "headline": "Two hospital bears were an hour late: a lost bench hour met a late order increase. Parts were not the limit.",
+  "findings": [
+   {
+    "claim": "The hospital order grew from 10 to 14 bears at hour 4, with only 4 bears wrapped. The bench makes 8 toys an hour and wrapping takes another hour, so only 12 could be ready by hour 6 and the last 2 shipped at hour 7.",
+    "evidence": [
+     "E50",
+     "E54",
+     "E66",
+     "E85",
+     "E108",
+     "E124"
+    ]
+   },
+   {
+    "claim": "The toy bench broke at hour 3, so no new toys were started that hour, only repair and wrapping. That lost hour left no finished bears in reserve when the hospital order grew.",
+    "evidence": [
+     "E32",
+     "E42",
+     "E43",
+     "E44",
+     "E54",
+     "E64"
+    ]
+   },
+   {
+    "claim": "The one spare gear on the shelf let Pim start the repair in the same hour, and the bench ran again at hour 4. This kept the breakdown from lasting longer.",
+    "evidence": [
+     "E4",
+     "E42",
+     "E45",
+     "E48"
+    ]
+   },
+   {
+    "claim": "Alder ordered a replacement gear at hour 4, one hour after Pim's message about the break, and it arrived at hour 6. Until then there was no spare, so a second breakdown could not have been repaired from stock.",
+    "evidence": [
+     "E32",
+     "E45",
+     "E58",
+     "E61",
+     "E77",
+     "E92"
+    ]
+   },
+   {
+    "claim": "Once the increase was known, Pim put 8 bears on the bench at once, and Pim and Rudi agreed to send all bears to the hospital first. Spare bench slots went to harbour trains, so the hospital got 12 on time and the later orders were still met.",
+    "evidence": [
+     "E64",
+     "E67",
+     "E84",
+     "E87",
+     "E106",
+     "E153",
+     "E156"
+    ]
+   }
+  ],
+  "dropped": [],
+  "tryNext": "bench_alarm",
+  "why": "Alder learned of the break an hour late, and the shelf had no spare gear until hour 6. An alarm could let him order at hour 3 and shorten that gap. It would not have recovered the 2 late bears by itself, since bench time was the limit. Parts arrived in time, so the other two changes address weaker problems in this run."
+ }
+}

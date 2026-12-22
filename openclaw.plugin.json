@@ -1,0 +1,24 @@
+{
+  "id": "snowglobe",
+  "name": "Snowglobe",
+  "description": "Rehearse a crisis before it happens. OpenClaw agents play your team, you shake the globe.",
+  "version": "0.1.0",
+  "categories": ["other"],
+  "activation": { "onStartup": true },
+  "contracts": {
+    "tools": [
+      "snowglobe_message", "snowglobe_order", "snowglobe_make", "snowglobe_repair", "snowglobe_ship", "snowglobe_report",
+      "snowglobe_scenarios", "snowglobe_start", "snowglobe_shake", "snowglobe_status", "snowglobe_compare"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "agentId": { "type": "string", "description": "OpenClaw agent that plays the team. Give it no tools besides Snowglobe's." },
+      "runsDir": { "type": "string", "description": "Folder for saved rehearsals." },
+      "turnTimeoutSeconds": { "type": "integer", "minimum": 20, "maximum": 900 },
+      "viewerKey": { "type": "string", "minLength": 16, "description": "Fixed key for the live page. By default a new one is made at every start." }
+    }
+  }
+}

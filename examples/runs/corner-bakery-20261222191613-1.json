@@ -1,0 +1,1347 @@
+{
+ "version": 1,
+ "id": "corner-bakery-20261222191613-1",
+ "status": "finished",
+ "error": null,
+ "team": "openclaw",
+ "scenario": "corner-bakery",
+ "fixes": [],
+ "seed": 23,
+ "storm": [
+  {
+   "at": 2,
+   "crisis": "butter_spoiled"
+  },
+  {
+   "at": 4,
+   "crisis": "oven_fault"
+  }
+ ],
+ "models": [
+  "anthropic/claude-opus-5-6"
+ ],
+ "decisions": [
+  {
+   "tick": 1,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Stock now: 40 flour, 14 butter, 24 boxes, 0 oven elements, nothing baked. Butter is the lowest ingredient. I can't see orders, so please check these cover them.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_loaf",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 1,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Orders: 10 loaf_box due hour 4, 10 cake_box due 6 (top priority), 12 loaf_box due 8, 8 cake_box due 9. Is the oven working, and what flour, butter and boxes does each batch need?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Stock now: 40 flour, 14 butter, 24 boxes, no spare oven element, nothing baked. Tell Noor and me what you need per batch if this looks short.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "To fill all orders I need 40 flour, 18 butter and 40 boxes in total. Oven does 8 bakes an hour. What do you have of each, and is there a spare oven element?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "My plan: café loaves first (due hour 4), then care home cakes (due 6), then market loaves and family cakes. How long does each delivery take, and any van limits?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Orders: café 10 loaf_box due hour 4; care home 10 cake_box due hour 6 (top weight 4); market 12 loaf_box due hour 8; families 8 cake_box due hour 9 (weight 3). No boxes packed yet.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "We need 22 loaf_box and 18 cake_box in total, first 10 loaf_box due hour 4. What usable flour, butter and boxes do you have? I have 260 to buy more; flour and butter take about 2 turns.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "We need 22 loaf_box in total (10 by hour 4, 12 by hour 8) and 18 cake_box (10 by hour 6, 8 by hour 9). Please tell Teo about any ingredient or packaging shortages.",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Deliveries: café 10 loaf_box due hour 4, care home 10 cake_box due 6 (top priority), market 12 loaf_box due 8, families 8 cake_box due 9. How long is each trip, and how much can you carry?",
+    "about": null
+   }
+  },
+  {
+   "tick": 1,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "I see 0 packed boxes now. Due: café 10 loaf_box hour 4, care home 10 cake_box hour 6 (weight 4), market 12 loaf_box hour 8, families 8 cake_box hour 9. Tell me if any order changes.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Your order of work suits the deadlines. I have no trip time or van limit in my notes, so I can't confirm either. My guess: have boxes packed the hour before each deadline to be safe. When will the café loaves be packed?",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_loaf",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 2,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_loaf",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 2,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "I have no trip time or carrying limit in my notes, so I can't confirm either. I can ship part orders, and I'll ship boxes as soon as I see them packed.",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Fridge failed, most butter spoiled: only 4 usable. Teo needs 18 butter and 40 boxes in total; we have 4 and 24. Please order 14 butter now, plus 16 boxes. Flour is enough: 32 left, 8 loaves baked.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 2,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_cake",
+    "batches": 6
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Fridge failed: only 4 usable butter left, 14 short of your 18. Also 32 flour, 24 boxes (16 short), no spare oven element. I've asked Noor to order; suggest loaves first until butter arrives.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 2,
+   "role": "owner",
+   "action": {
+    "type": "order",
+    "supplier": "mill",
+    "item": "butter",
+    "qty": 22
+   }
+  },
+  {
+   "tick": 2,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Oven works. Loaf: 1 flour + 1 box. Cake: 1 flour, 1 butter, 1 box. All orders need 18 butter and 40 boxes; Ines reported 14 and 24, so we're short 4 butter and 16 boxes. No spare oven element. Can you get these?",
+    "about": null
+   }
+  },
+  {
+   "tick": 2,
+   "role": "owner",
+   "action": {
+    "type": "order",
+    "supplier": "mill",
+    "item": "flour",
+    "qty": 40
+   }
+  },
+  {
+   "tick": 2,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Fridge failed: only 4 usable butter against 18 needed, so the 10 cakes due hour 6 are at risk. Boxes are 16 short overall. I'm asking Noor to order both.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 2,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Ines reports 40 flour, 14 butter, 24 boxes, 0 spare oven elements. I'm ordering 22 butter and 40 flour, about 2 turns; amounts are my guess. Tell me the recipe per box, and if the oven needs an element (60, about 1 turn).",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "cafe",
+    "qty": 8
+   }
+  },
+  {
+   "tick": 3,
+   "role": "owner",
+   "action": {
+    "type": "order",
+    "supplier": "mill",
+    "item": "box",
+    "qty": 16
+   }
+  },
+  {
+   "tick": 3,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Ines says the fridge failed: only 4 usable butter against 18 needed, and boxes are 16 short. I'm shipping 8 loaf_box to the café now; it needs 2 more by hour 4.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 3,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Butter is now 0; 14 more needed for the remaining cakes. 16 boxes left, 32 still needed, so 16 short. Flour is 26, exactly enough. Have you ordered butter and boxes, and when do they arrive?",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "owner",
+   "action": {
+    "type": "order",
+    "supplier": "oven_shop",
+    "item": "element",
+    "qty": 1
+   }
+  },
+  {
+   "tick": 3,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Ines reports only 4 usable butter against 18 needed, and boxes 16 short. Care home's 10 cakes (weight 4, due hour 6) are most at risk, so please order both now if you haven't.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 3,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Butter is 0, so no more cakes until a delivery. 26 flour covers the last 12 loaves and 14 cakes with none spare. 8 loaves are boxed: please box the 2 loose ones first for the 10 due hour 4. 16 boxes left.",
+    "about": null
+   }
+  },
+  {
+   "tick": 3,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_loaf",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 3,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Fridge failed: Ines says only 4 butter usable, not 14. 22 more is expected hour 4, enough for all cakes. Finish the café's 10 loaves first, then care home cakes. 16 boxes and a spare element are ordered, about 1 turn.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 3,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_cake",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 3,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_loaf",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 3,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Please also order 16 boxes: every loaf or cake takes 1 box, and we need 40 against 24. Butter is urgent: 14 more cakes need 14 butter, 6 of them for the care home, due hour 6. Oven runs fine, no element needed now.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "cafe",
+    "qty": 2
+   }
+  },
+  {
+   "tick": 4,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "carehome",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 4,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "I'm shipping the café's last 2 loaf_box and 4 cake_box to the care home now. Care home still needs 6 cake_box by hour 6; after that, market needs 12 loaf_box by hour 8 and families 8 cake_box by hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Delivery is in: 22 butter, 58 flour, 26 boxes, 1 spare oven element. By my count you still need 14 cakes and 4 loaves; please do 6 cakes first for the hour 6 order. Boxes are exactly enough, none spare.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Already ordered: 22 butter and 40 flour expected hour 4, 16 boxes about 1 turn after my hour 3 order. When butter lands, bake the 6 remaining care home cakes first (due 6), then market loaves and family cakes.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "baker",
+   "action": {
+    "type": "repair",
+    "station": "oven"
+   }
+  },
+  {
+   "tick": 4,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "Yes, all ordered: 22 butter and 40 flour expected hour 4; 16 boxes and 1 oven element ordered hour 3, about 1 turn. Please tell Teo and me what has actually arrived, and keep the butter cold somewhere that works.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "On the shelf now: 2 boxed loaves and 4 boxed cakes. 8 boxed loaves have left the shelf, I assume with you, so the 2 should complete the 10 due hour 4. Butter has arrived, so cakes can restart.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Delivery is in: 58 flour, 22 butter, 26 boxes, 1 oven element. By my count that covers everything left (26 boxes needed, none spare), so no more buying needed unless something spoils or breaks.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Café has 8 of 10 loaf_box and is due hour 4: ship the last 2 as soon as they're packed. Then care home cakes, part loads are fine, due hour 6. Butter (22) is expected hour 4 and 16 boxes are ordered.",
+    "about": null
+   }
+  },
+  {
+   "tick": 4,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_cake",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 4,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_loaf",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 4,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "The oven cut out this hour and needs the spare element. I've tried a repair but can't confirm it worked. Until it runs I can't bake the 6 care home cakes due hour 6. Please confirm when the element and butter arrive.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "market",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 5,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "The element and 22 butter have arrived; Ines has them in the storeroom, with 58 flour and 26 boxes. Fit the element now if the oven is still down, then bake the 6 care home cakes first.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Ines says the butter has arrived, so cakes can restart. Care home still needs 6 cake_box by hour 6: please put those first. I'm shipping 4 loaf_box to the market now, leaving 8 due by hour 8.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "Teo says the oven cut out and needs the new element. Please make sure he has it straight away, plus butter, flour and boxes for 6 care home cakes.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Café is complete: 10 of 10 shipped. Care home has 4 of 10, with 6 cake_box still due by hour 6 and none packed at the moment. I'm shipping 4 loaf_box to the market now.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_cake",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 5,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_loaf",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 5,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Oven cut out at hour 5; the new element has arrived but I don't know yet if it's fixed. Care home still needs 6 cake_box by hour 6: ship any the moment they're packed, even part loads.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "All arrived: 40 flour, 22 butter, 16 boxes, 1 element. The element has since left stock. All 22 butter is still there, but I can't move it or confirm the fridge is fixed; can you arrange cold storage?",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 5,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "The last 6 care home cakes will be boxed at hour 7, an hour late, because the oven was down. Please ship them first then. 8 market loaf boxes should be ready at hour 6, the last 4 at hour 8.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Flour (58) and butter (22) didn't move last hour, so it looks like nothing was baked. Is the oven working? By my count 6 cakes are still needed for hour 6, so please bake those first. 22 boxes, exactly enough.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Oven is running again. The last 6 care home cakes are baking now but can't be boxed until hour 7, so they'll miss the hour 6 deadline. You may want to warn the care home. I plan to have market and family orders ready on time.",
+    "about": null
+   }
+  },
+  {
+   "tick": 5,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "4 boxed loaves are ready, 4 more are loose. No cakes on the shelf, and it looks like none were baked last hour, so the last 6 cakes for hour 6 may be late. Please check timing with Teo.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_cake",
+    "batches": 8
+   }
+  },
+  {
+   "tick": 6,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_loaf",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "8 loose cakes on the shelf: please box 6 now for the hour 6 order. By my count, 4 loaves (due hour 8) and 6 cakes (due hour 9) are still to bake. Stock: 50 flour, 14 butter, 18 boxes, exactly enough boxes.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "market",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 6,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_cake",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "The new element has left stock and 8 cakes were baked last hour, so the oven seems to be working again. The 6 care home cakes are baked but not yet boxed. 50 flour, 14 butter, 18 boxes: enough for the rest.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "I'm shipping 4 more loaf_box now, so the market needs only 4 more by hour 8. Ines says 4 loaves are loose: boxing those would finish it. I'll ship the 6 care home cakes first once boxed; families need 8 by hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "8 cake boxes should be ready at hour 7: please send 6 to the care home first, then 2 to families. Last 4 market loaf boxes should be ready at hour 8, and the last 6 family cakes by hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Oven is running again. Teo expects the last 6 care home cakes boxed at hour 7, so they'll be late: ship them first, the moment they're packed. Then 8 more loaf_box for the market by hour 8, and 8 family cakes by hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "8 cakes are baked but not boxed yet; I've asked Teo to box 6 first for the hour 6 order. 4 boxed loaves are on the shelf, and I count 4 more as already taken, so 4 are left to bake for hour 8.",
+    "about": null
+   }
+  },
+  {
+   "tick": 6,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Teo expects the last 6 care home cakes boxed at hour 7, an hour late, because of the oven. You may want to warn the care home. I'm shipping 4 more loaves now, leaving the market 4 short.",
+    "about": "F2"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Thanks for the fix. Market still needs 8 loaf_box by hour 8 and families 8 cake_box by hour 9. Ines can't confirm the fridge is fixed, so please use the butter for the family cakes as early as you can without delaying the market.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 6,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "stock",
+    "text": "I have no way to arrange cold storage from here, so I've asked Teo to use the butter for the 8 family cakes early. Please check it each hour and tell Teo and me at once if usable butter drops below 8.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 7,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_loaf",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 7,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "carehome",
+    "qty": 6
+   }
+  },
+  {
+   "tick": 7,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_cake",
+    "batches": 4
+   }
+  },
+  {
+   "tick": 7,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Left to finish: box the 6 care home cakes now (already late), 4 more loaf_box for the market by hour 8, 8 cake_box for families by hour 9. Ines counts 50 flour, 14 butter, 18 boxes, enough for all of it.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "families",
+    "qty": 2
+   }
+  },
+  {
+   "tick": 7,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "bake_cake",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 7,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Left to ship: 6 cake_box to the care home first, then 4 loaf_box to the market by hour 8, then 8 cake_box to families by hour 9. Ship part loads as they're packed. I can't contact the care home from here.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "All 8 cakes are going out now: 6 to the care home, 2 to families. Still needed: 4 loaf_box for the market by hour 8 and 6 cake_box for families by hour 9. Nothing else is outstanding.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "At hour 8 you should have the last 4 market loaf boxes, due that hour, and 4 more family cake boxes. The final 2 family cakes should be boxed at hour 9, so please keep a trip for them then.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "By my count only 2 more cakes to bake, and no more loaves. Please box the 4 loose loaves first (due hour 8), then the 4 loose cakes. 10 butter, 42 flour; 10 boxes is exactly enough.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "8 boxed cakes are on the shelf now: please take 6 for the hour 6 order straight away; the other 2 go toward hour 9. The last 4 loaves for hour 8 are baked but still need boxing.",
+    "about": null
+   }
+  },
+  {
+   "tick": 7,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Butter check: 10 left, and the drop from 14 matches 4 cakes baked, so no sign of new spoilage. By my count only 2 more cakes are needed. 8 cakes are boxed; 4 cakes and the last 4 loaves await boxing.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 8,
+   "role": "baker",
+   "action": {
+    "type": "make",
+    "recipe": "pack_cake",
+    "batches": 2
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Ready now: 4 boxed loaves (due hour 8, please take first) and 4 boxed cakes. The last 2 cakes are baked and waiting for boxes, so check the shelf again in hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "market",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 8,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "families",
+    "qty": 4
+   }
+  },
+  {
+   "tick": 8,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "Last push: box the 4 market loaves (due hour 8) and the 4 baked cakes. Ines counts 2 more cakes still to bake for families; if they aren't in the oven yet, please bake and box them for hour 9.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "2 loose cakes and exactly 2 boxes left: please box them now if you haven't, as they're due hour 9. By my count nothing more needs baking.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "The final 2 family cake boxes should be ready at hour 9. Please ship every cake box on the shelf to families that hour; it's the deadline and completes the order.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "driver",
+   "action": {
+    "type": "message",
+    "to": "baker",
+    "text": "I'm shipping the last 4 market loaves and 4 family cakes now. Only 2 cake_box for families remain, due hour 9; I'll keep a trip free and ship them as soon as they're boxed.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "owner",
+   "action": {
+    "type": "message",
+    "to": "driver",
+    "text": "Care home is complete, thank you. Left to ship: 4 loaf_box to the market and 6 cake_box to families by hour 9. Hour 9 is the last turn, so send whatever is packed, even part loads.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "baker",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "All baking is done. 4 market loaf boxes and 4 family cake boxes are ready for Sam now, and I'm boxing the last 2 family cakes for hour 9. Nothing more is needed from the oven.",
+    "about": null
+   }
+  },
+  {
+   "tick": 8,
+   "role": "stock",
+   "action": {
+    "type": "message",
+    "to": "owner",
+    "text": "Butter is 8, matching the 2 cakes just baked, so no new spoilage seen. By my count all baking is done: 4 loaves and 4 cakes are boxed, and the last 2 cakes need the last 2 boxes. No more buying needed.",
+    "about": "F1"
+   }
+  },
+  {
+   "tick": 9,
+   "role": "driver",
+   "action": {
+    "type": "ship",
+    "order": "families",
+    "qty": 2
+   }
+  }
+ ],
+ "notes": [
+  {
+   "tick": 1,
+   "role": "stock",
+   "text": "I sent Noor and Teo the opening stock counts, flagging butter as the lowest ingredient, so they can check them against orders and recipes."
+  },
+  {
+   "tick": 1,
+   "role": "baker",
+   "text": "I started 8 loaves for the café, due first, and asked Ines about stock and Sam about delivery times so I can plan the next bakes."
+  },
+  {
+   "tick": 1,
+   "role": "owner",
+   "text": "I sent all three teammates the orders and deadlines and asked about oven, stock and trips, because I can't see those before spending money."
+  },
+  {
+   "tick": 1,
+   "role": "driver",
+   "text": "I sent Teo, Ines and Noor the order quantities and deadlines, because no boxes are packed yet and I have nothing to ship."
+  },
+  {
+   "tick": 2,
+   "role": "driver",
+   "text": "I told Teo and Noor that my notes give no trip times or van limits, and asked Teo when the café loaves will be packed."
+  },
+  {
+   "tick": 2,
+   "role": "baker",
+   "text": "I packed 8 loaves, baked 2 more plus 6 cakes for the earliest orders, and told Noor we're short 4 butter and 16 boxes."
+  },
+  {
+   "tick": 2,
+   "role": "stock",
+   "text": "I told everyone about the spoiled butter and asked Noor for 14 butter and 16 boxes, because current stock cannot cover all the orders."
+  },
+  {
+   "tick": 2,
+   "role": "owner",
+   "text": "I ordered 22 butter and 40 flour on a guessed recipe because delivery is slow, and asked Teo for real quantities and the oven's condition."
+  },
+  {
+   "tick": 3,
+   "role": "driver",
+   "text": "I shipped 8 loaves to the café before its deadline and warned Teo and Noor about the butter and box shortages threatening the cakes."
+  },
+  {
+   "tick": 3,
+   "role": "stock",
+   "text": "I warned Noor and Teo that butter is gone and boxes are 16 short, and asked Teo to finish the hour 4 loaves first."
+  },
+  {
+   "tick": 3,
+   "role": "owner",
+   "text": "I ordered 16 boxes to cover the shortage and a spare element as insurance, and warned Teo that only 4 butter is usable until hour 4."
+  },
+  {
+   "tick": 3,
+   "role": "baker",
+   "text": "I packed the last 2 café loaves and 4 care home cakes, baked 8 market loaves while butter is short, and asked Noor for 16 boxes."
+  },
+  {
+   "tick": 4,
+   "role": "driver",
+   "text": "I sent the café's last 2 loaves to finish that order and 4 cakes to the care home, our highest-weight order."
+  },
+  {
+   "tick": 4,
+   "role": "stock",
+   "text": "I told the team the delivery arrived and covers the remaining need, and pointed Teo to cakes and Sam to the 2 boxed loaves."
+  },
+  {
+   "tick": 4,
+   "role": "owner",
+   "text": "I bought nothing more because butter and boxes are already ordered, and told everyone the expected arrivals and that care home cakes come next."
+  },
+  {
+   "tick": 4,
+   "role": "baker",
+   "text": "I tried the oven repair and 8 cakes, both unconfirmed, and packed only 4 market loaves to keep 6 boxes for the care home."
+  },
+  {
+   "tick": 5,
+   "role": "driver",
+   "text": "I shipped 4 loaves to the market and asked Teo to put the care home's last 6 cakes first, as they're due next hour."
+  },
+  {
+   "tick": 5,
+   "role": "owner",
+   "text": "I told Teo the element and butter are here, and asked Ines and Sam to speed the last 6 care home cakes."
+  },
+  {
+   "tick": 5,
+   "role": "baker",
+   "text": "With the oven running again, I started 8 cakes, packed 4 market loaves, and warned Noor and Sam that 6 care home cakes will be an hour late."
+  },
+  {
+   "tick": 5,
+   "role": "stock",
+   "text": "I confirmed the arrivals to Noor, and warned Teo and Sam about the hour 6 cakes because no flour or butter was used last hour."
+  },
+  {
+   "tick": 6,
+   "role": "baker",
+   "text": "I started packing 8 cakes, care home first, and baking 4 market loaves and 4 family cakes, leaving 2 cakes to bake next hour."
+  },
+  {
+   "tick": 6,
+   "role": "driver",
+   "text": "I shipped 4 more loaves to the market and told Noor the care home's last 6 cakes will likely be an hour late."
+  },
+  {
+   "tick": 6,
+   "role": "stock",
+   "text": "I asked Teo to box 6 cakes first for the hour 6 order, and told Noor and Sam that baking has resumed and what remains."
+  },
+  {
+   "tick": 6,
+   "role": "owner",
+   "text": "I told Sam to ship the late care home cakes first at hour 7, and asked Teo to use the at-risk butter early."
+  },
+  {
+   "tick": 7,
+   "role": "driver",
+   "text": "I shipped the care home's last 6 cakes, an hour late after the oven failure, and used the other 2 to start the families' order."
+  },
+  {
+   "tick": 7,
+   "role": "owner",
+   "text": "I gave Teo and Sam the final counts, late care home cakes first, and bought nothing because Ines says stock covers the rest."
+  },
+  {
+   "tick": 7,
+   "role": "baker",
+   "text": "I started boxing the last 4 market loaves and 4 family cakes, and baking the final 2 cakes, so both orders can ship on time."
+  },
+  {
+   "tick": 7,
+   "role": "stock",
+   "text": "I told Teo what is left to box and bake, asked Sam to take the late cakes now, and gave Noor the butter check."
+  },
+  {
+   "tick": 8,
+   "role": "driver",
+   "text": "I shipped the market's last 4 loaves by its deadline and 4 family cakes, leaving only 2 family cakes to send next hour."
+  },
+  {
+   "tick": 8,
+   "role": "owner",
+   "text": "I sent Teo and Sam the final counts, 4 market loaves and 6 family cakes, so nothing is left unbaked or unshipped at hour 9."
+  },
+  {
+   "tick": 8,
+   "role": "baker",
+   "text": "I started boxing the last 2 family cakes and told Sam to ship them at hour 9, because that completes the final order."
+  },
+  {
+   "tick": 8,
+   "role": "stock",
+   "text": "I pointed Sam to the boxed loaves and cakes, and asked Teo to box the last 2 cakes, so the remaining orders can ship."
+  },
+  {
+   "tick": 9,
+   "role": "baker",
+   "text": "I made nothing this hour: the last 2 family cakes are boxed for Sam to ship, and no order needs more baking or packing."
+  },
+  {
+   "tick": 9,
+   "role": "stock",
+   "text": "I sent nothing this turn, since messages would arrive too late; the last 2 boxed cakes are on the shelf, and Sam was told to check."
+  },
+  {
+   "tick": 9,
+   "role": "owner",
+   "text": "I took no action: the last 2 family cakes are with Teo and Sam, a message now would arrive too late, and no purchases are needed."
+  },
+  {
+   "tick": 9,
+   "role": "driver",
+   "text": "I shipped the last 2 family cakes by the deadline, so every order is now sent in full; only 6 care home cakes went late."
+  }
+ ],
+ "missed": [],
+ "score": {
+  "score": 89.1,
+  "ordersMet": 3,
+  "ordersTotal": 4,
+  "orders": [
+   {
+    "id": "cafe",
+    "name": "Station café",
+    "qty": 10,
+    "due": 4,
+    "weight": 2,
+    "onTime": 10,
+    "late": 0
+   },
+   {
+    "id": "carehome",
+    "name": "Care home party",
+    "qty": 10,
+    "due": 6,
+    "weight": 4,
+    "onTime": 4,
+    "late": 6
+   },
+   {
+    "id": "market",
+    "name": "Christmas market",
+    "qty": 12,
+    "due": 8,
+    "weight": 2,
+    "onTime": 12,
+    "late": 0
+   },
+   {
+    "id": "families",
+    "name": "Family pre-orders",
+    "qty": 8,
+    "due": 9,
+    "weight": 3,
+    "onTime": 8,
+    "late": 0
+   }
+  ],
+  "cashLeft": 56,
+  "messages": 65,
+  "failedActions": 1,
+  "spread": [
+   {
+    "fact": "F1",
+    "crisis": "butter_spoiled",
+    "struck": 2,
+    "reached": [
+     {
+      "role": "owner",
+      "tick": 3,
+      "via": "stock",
+      "delay": 1
+     },
+     {
+      "role": "baker",
+      "tick": 3,
+      "via": "stock",
+      "delay": 1
+     },
+     {
+      "role": "stock",
+      "tick": 2,
+      "via": "saw it",
+      "delay": 0
+     },
+     {
+      "role": "driver",
+      "tick": 3,
+      "via": "stock",
+      "delay": 1
+     }
+    ],
+    "never": []
+   },
+   {
+    "fact": "F2",
+    "crisis": "oven_fault",
+    "struck": 4,
+    "reached": [
+     {
+      "role": "owner",
+      "tick": 5,
+      "via": "baker",
+      "delay": 1
+     },
+     {
+      "role": "baker",
+      "tick": 4,
+      "via": "saw it",
+      "delay": 0
+     },
+     {
+      "role": "stock",
+      "tick": 6,
+      "via": "owner",
+      "delay": 2
+     },
+     {
+      "role": "driver",
+      "tick": 6,
+      "via": "owner",
+      "delay": 2
+     }
+    ],
+    "never": []
+   }
+  ],
+  "blockers": [
+   {
+    "what": "stock:butter",
+    "count": 1,
+    "events": [
+     "E19"
+    ]
+   },
+   {
+    "what": "station:oven",
+    "count": 1,
+    "events": [
+     "E53"
+    ]
+   }
+  ]
+ },
+ "report": {
+  "headline": "Six care home cakes were one hour late: butter ran out in hour 3, then the oven failed in the hour new butter arrived",
+  "findings": [
+   {
+    "claim": "The care home order missed hour 6 with 4 of 10 shipped. Spoilage left only 4 usable butter, so Teo could start only 4 of 6 planned cakes in hour 2, and none could be baked in hour 3 with butter at 0.",
+    "evidence": [
+     "E13",
+     "E19",
+     "E21",
+     "E36",
+     "E37",
+     "E93"
+    ]
+   },
+   {
+    "claim": "New butter arrived in hour 4, but the oven cut out that same hour and no cakes were made. The last 6 started baking in hour 5 and were boxed in hour 7, one hour late.",
+    "evidence": [
+     "E44",
+     "E48",
+     "E53",
+     "E68",
+     "E78",
+     "E94",
+     "E106"
+    ]
+   },
+   {
+    "claim": "Noor had to ask for stock figures in hour 1 and placed the first butter order in hour 2, calling the amounts a guess. Delivery took two hours, so the butter missed the hour 3 bake.",
+    "evidence": [
+     "E2",
+     "E7",
+     "E14",
+     "E16",
+     "E44"
+    ]
+   },
+   {
+    "claim": "Noor ordered 22 butter in hour 2, before acting on the spoilage news in hour 3. That generous order covered all 14 remaining cakes and helped the family order go out on time.",
+    "evidence": [
+     "E14",
+     "E31",
+     "E36",
+     "E44",
+     "E126"
+    ]
+   },
+   {
+    "claim": "Noor ordered a spare oven element in hour 3, before the oven failed. It arrived in the hour of the failure, and the oven was running again in hour 5, which limited the delay.",
+    "evidence": [
+     "E30",
+     "E47",
+     "E48",
+     "E52",
+     "E63"
+    ]
+   }
+  ],
+  "dropped": [],
+  "tryNext": "owner_sees_stock",
+  "why": "If Noor sees stock in hour 1, she could order butter then. With the same two-hour delivery it would arrive in hour 3, in time to bake the last 6 care home cakes before the oven fails. This is a prediction to test. An element was already on hand in the hour the oven failed, so a spare or letting the baker buy parts would probably gain less."
+ }
+}

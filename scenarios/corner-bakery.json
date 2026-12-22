@@ -1,0 +1,59 @@
+{
+  "id": "corner-bakery",
+  "title": "Corner Bakery, 23 December",
+  "tagline": "One oven, four big orders, no spare hands.",
+  "unit": "hour",
+  "ticks": 9,
+  "seed": 23,
+  "cash": 260,
+  "roles": [
+    { "id": "owner", "name": "Noor", "title": "Owner", "emoji": "📋", "points": 3,
+      "brief": "You promised the orders and you hold the money. You do not see the storeroom or the oven from the front desk.",
+      "can": ["message", "order"], "sees": { "orders": "*", "suppliers": "*", "cash": true } },
+    { "id": "baker", "name": "Teo", "title": "Head baker", "emoji": "🥖", "points": 4,
+      "brief": "You run the oven and the packing table. Bakes must be packed in a later hour. You see the orders and what is baked, but the storeroom is someone else's job.",
+      "can": ["message", "make", "repair"], "sees": { "stations": "*", "orders": "*", "stock": ["loaf", "cake", "loaf_box", "cake_box"] } },
+    { "id": "stock", "name": "Ines", "title": "Storeroom", "emoji": "🥚", "points": 3,
+      "brief": "You count ingredients and boxes. You do not see the orders or the suppliers, so say what is running low.",
+      "can": ["message"], "sees": { "stock": "*" } },
+    { "id": "driver", "name": "Sam", "title": "Deliveries", "emoji": "🚲", "points": 3,
+      "brief": "You deliver packed boxes. You see the orders and the packed boxes only.",
+      "can": ["message", "ship"], "sees": { "orders": "*", "stock": ["loaf_box", "cake_box"] } }
+  ],
+  "stock": {
+    "flour": { "name": "flour", "qty": 40 }, "butter": { "name": "butter", "qty": 14 }, "box": { "name": "boxes", "qty": 24 }, "element": { "name": "oven element", "qty": 0 },
+    "loaf": { "name": "unpacked loaves", "qty": 0 }, "cake": { "name": "unpacked cakes", "qty": 0 }, "loaf_box": { "name": "boxed loaves", "qty": 0 }, "cake_box": { "name": "boxed cakes", "qty": 0 }
+  },
+  "stations": {
+    "oven": { "name": "Oven", "capacity": 8, "part": "element", "repairTicks": 1 },
+    "packing": { "name": "Packing table", "capacity": 10, "repairTicks": 1 }
+  },
+  "recipes": {
+    "bake_loaf": { "name": "loaves", "station": "oven", "inputs": { "flour": 1 }, "output": { "item": "loaf", "qty": 1 } },
+    "bake_cake": { "name": "cakes", "station": "oven", "inputs": { "flour": 1, "butter": 1 }, "output": { "item": "cake", "qty": 1 } },
+    "pack_loaf": { "name": "boxed loaves", "station": "packing", "inputs": { "loaf": 1, "box": 1 }, "output": { "item": "loaf_box", "qty": 1 } },
+    "pack_cake": { "name": "boxed cakes", "station": "packing", "inputs": { "cake": 1, "box": 1 }, "output": { "item": "cake_box", "qty": 1 } }
+  },
+  "suppliers": {
+    "mill": { "name": "Mill Street Wholesale", "slipChance": 0.1, "items": { "flour": { "price": 1, "lead": 2 }, "butter": { "price": 4, "lead": 2 }, "box": { "price": 1, "lead": 1 } } },
+    "oven_shop": { "name": "Oven Repair Shop", "slipChance": 0, "items": { "element": { "price": 60, "lead": 1 } } }
+  },
+  "orders": [
+    { "id": "cafe", "name": "Station café", "item": "loaf_box", "qty": 10, "due": 4, "weight": 2 },
+    { "id": "carehome", "name": "Care home party", "item": "cake_box", "qty": 10, "due": 6, "weight": 4 },
+    { "id": "market", "name": "Christmas market", "item": "loaf_box", "qty": 12, "due": 8, "weight": 2 },
+    { "id": "families", "name": "Family pre-orders", "item": "cake_box", "qty": 8, "due": 9, "weight": 3 }
+  ],
+  "crises": {
+    "oven_fault": { "name": "The oven cuts out", "fact": "The oven has cut out and needs a new element before it can be repaired.", "notices": ["baker"], "effects": [{ "type": "station_down", "station": "oven" }] },
+    "butter_spoiled": { "name": "The butter has spoiled", "fact": "The fridge failed overnight and most of the butter is spoiled.", "notices": ["stock"], "effects": [{ "type": "stock_loss", "item": "butter", "fraction": 0.7 }] },
+    "late_van": { "name": "The delivery van is stuck", "fact": "The wholesale van is stuck in traffic and everything on it is 2 hours late.", "notices": ["owner"], "effects": [{ "type": "delay_incoming", "supplier": "mill", "ticks": 2 }] },
+    "driver_out": { "name": "The driver has a puncture", "fact": "Sam has a puncture and is out for 2 hours.", "notices": ["owner"], "effects": [{ "type": "role_absent", "role": "driver", "ticks": 2 }] }
+  },
+  "storm": [{ "at": 2, "crisis": "butter_spoiled" }, { "at": 4, "crisis": "oven_fault" }],
+  "fixes": {
+    "spare_element": { "name": "Keep a spare oven element", "patch": [{ "op": "add_stock", "item": "element", "qty": 1 }] },
+    "owner_sees_stock": { "name": "Put the stock sheet on the owner's phone", "patch": [{ "op": "see", "role": "owner", "sees": { "stock": "*" } }] },
+    "baker_buys": { "name": "Let the baker buy parts directly", "patch": [{ "op": "grant", "role": "baker", "can": ["order"] }, { "op": "see", "role": "baker", "sees": { "suppliers": ["oven_shop"] } }] }
+  }
+}

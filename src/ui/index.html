@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowglobe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='12' fill='%2335557c' stroke='%23b9dcf5' stroke-width='2'/%3E%3Cpath d='M8 25h16l3 6H5z' fill='%237a4a2c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Snowglobe</h1>
+    <p id="title" class="muted"></p>
+    <div class="readout"><span id="clock">Not started</span><span id="score" title="Share of the promised work delivered on time"></span></div>
+  </header>
+
+  <main>
+    <section id="stage" aria-label="The team">
+      <svg id="globe" viewBox="0 0 640 640" role="img" aria-label="Snow globe showing each team member and the messages between them"></svg>
+      <canvas id="snow" width="640" height="640" aria-hidden="true"></canvas>
+      <p id="banner" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside>
+      <section>
+        <h2>Orders</h2>
+        <ul id="orders"></ul>
+      </section>
+      <section class="grow">
+        <h2>What happened</h2>
+        <ol id="log" tabindex="0"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <section id="controls" aria-label="Controls">
+    <form id="setup">
+      <label>Scenario <select id="scenario"></select></label>
+      <label>Team <select id="team"></select></label>
+      <label>Change one thing <select id="fix"></select></label>
+      <button id="start" type="submit">Start rehearsal</button>
+      <button id="stop" type="button" hidden>Stop after this turn</button>
+    </form>
+    <div id="shakes" hidden><h2>Shake the globe</h2><div id="crises"></div></div>
+    <div id="slider" hidden><label>Replay <input id="frame" type="range" min="1" value="1"></label><button id="live" type="button">Back to live</button></div>
+  </section>
+
+  <section id="after" hidden>
+    <article id="report" hidden><h2>After-action report</h2><h3 id="headline"></h3><ul id="findings"></ul><p id="next"></p><p id="dropped" class="muted"></p></article>
+    <article><h2>Who knew what, and when</h2><div id="spread"></div></article>
+    <article><h2>Compare runs</h2>
+      <form id="compare"><label>Before <select id="before"></select></label><label>After <select id="afterGroup"></select></label><button type="submit">Compare</button></form>
+      <div id="verdict"></div><h3>Saved runs</h3><ul id="saved"></ul>
+    </article>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

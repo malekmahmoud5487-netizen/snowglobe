@@ -1,0 +1,43 @@
+import { join } from 'node:path';
+import { definePluginEntry } from 'openclaw/plugin-sdk/plugin-entry';
+import { createManager, clockworkTeam } from './src/run/manager.js';
+import { createStore } from './src/run/store.js';
+import { createOpenClawTeam, ROLE_TOOLS } from './src/team/openclaw.js';
+import { operatorTools } from './src/team/operator.js';
+import { createHandler, newKey } from './src/ui/http.js';
+
+const OPERATOR = ['scenarios', 'start', 'shake', 'status', 'compare'].map(n => `snowglobe_${n}`);
+const PLAYER = [...Object.keys(ROLE_TOOLS), 'report'].map(n => `snowglobe_${n}`);
+
+export default definePluginEntry({
+  id: 'snowglobe',
+  name: 'Snowglobe',
+  description: 'Rehearse a crisis before it happens. OpenClaw agents play your team, you shake the globe.',
+  register(api) {
+    const cfg = api.pluginConfig ?? {};
+    const agentId = cfg.agentId ?? 'snowglobe';
+    const turnTimeoutMs = (cfg.turnTimeoutSeconds ?? 180) * 1000;
+    const key = cfg.viewerKey ?? newKey();
+    const port = Number(process.env.OPENCLAW_GATEWAY_PORT) || api.config?.gateway?.port || 18789;
+    const link = () => `http://127.0.0.1:${port}/snowglobe/#key=${key}`;
+
+    let ready = null;
+    const setup = () => (ready ??= (() => {
+      const store = createStore(cfg.runsDir ?? join(api.runtime.state.resolveStateDir(), 'snowglobe', 'runs'));
+      const agents = createOpenClawTeam({ subagent: api.runtime.subagent, agentId, turnTimeoutMs, logger: api.logger });
+      const manager = createManager({
+        store, turnTimeoutMs: turnTimeoutMs + 5000, teams: { openclaw: agents, clockwork: clockworkTeam({ delayMs: 700 }) },
+        onError: e => api.logger.warn(`snowglobe: ${e.message}`),
+      });
+      return { agents, manager, handle: createHandler({ manager, key, base: '/snowglobe' }) };
+    })());
+
+    api.registerTool(ctx => (ctx.agentId === agentId && ctx.sessionKey ? setup().agents.toolsFor(ctx.sessionKey) : null), { names: PLAYER });
+    api.registerTool(ctx => (ctx.agentId === agentId || ctx.senderIsOwner === false ? null : operatorTools({ manager: setup().manager, link })), { names: OPERATOR });
+    api.registerHttpRoute({ path: '/snowglobe', match: 'prefix', auth: 'plugin', handler: (req, res) => setup().handle(req, res) });
+    api.registerCommand({
+      name: 'snowglobe', description: 'Get the link to the live Snowglobe page.', requireAuth: true,
+      handler: () => ({ text: `Open Snowglobe: ${link()}` }),
+    });
+  },
+});
